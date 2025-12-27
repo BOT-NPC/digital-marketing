@@ -1,0 +1,259 @@
+:root {
+  --bg: #0b0f1a;
+  --text: #ffffff;
+  --accent: #ff4ecd;
+  --accent2: #00eaff;
+}
+
+body.light {
+  --bg: #f4f6fb;
+  --text: #111;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background 0.5s, color 0.5s;
+}
+
+/* Background blobs */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  filter: blur(120px);
+  opacity: 0.6;
+  animation: float 10s infinite alternate;
+}
+
+.blob.one { background: var(--accent); top: -100px; left: -100px; }
+.blob.two { background: var(--accent2); bottom: -120px; right: -80px; animation-delay: 2s; }
+.blob.three { background: #7c3aed; top: 40%; left: 50%; animation-delay: 4s; }
+
+@keyframes float {
+  to { transform: translateY(80px) translateX(60px); }
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+}
+
+.navbar h2 span { color: var(--accent); }
+.navbar a {
+  margin-left: 20px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(3rem, 6vw, 4.5rem);
+}
+
+.hero span {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin: 20px 0;
+  opacity: 0.85;
+}
+
+.cta {
+  padding: 16px 34px;
+  border-radius: 40px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cta:hover {
+  transform: translateY(-6px) scale(1.05);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+/* Sections */
+.section {
+  padding: 120px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+}
+
+/* Cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+  gap: 20px;
+}
+
+.card {
+  padding: 24px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(10px);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.35);
+}
+
+/* Glass sections */
+.glass {
+  padding: 30px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(14px);
+}
+
+.highlight {
+  border: 2px solid var(--accent);
+}
+
+ul {
+  margin-top: 10px;
+  padding-left: 20px;
+}
+
+blockquote {
+  margin: 20px 0;
+  font-size: 1.2rem;
+  color: var(--accent2);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 30px;
+  opacity: 0.7;
+}
+
+/* Theme button */
+.theme-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border: none;
+  padding: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+/* Reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 1s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .navbar nav { display: none; }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(.4,0,.2,1);
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Navbar FIX */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  backdrop-filter: blur(12px);
+  z-index: 9999; /* 🔥 ADD THIS */
+}
+
+/* Theme Button FIX */
+.theme-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  border: none;
+  padding: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  z-index: 9999; /* 🔥 ADD THIS */
+}
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none; /* 🔥 IMPORTANT */
+}
+.navbar a {
+  margin-left: 20px;
+  color: var(--text);
+  text-decoration: none;
+  position: relative;
+}
+
+.navbar a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: 0.4s;
+}
+
+.navbar a:hover::after {
+  width: 100%;
+}
